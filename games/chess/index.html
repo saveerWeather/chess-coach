@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess coach</title>
+<meta name="description" content="Free chess game review: type a chess.com username, get every move graded by Stockfish, and a lesson written by Claude.">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="stylesheet" href="/games/chess/vendor/cm-chessboard/assets/chessboard.css">
+<link rel="stylesheet" href="/games/chess/vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
+<link rel="stylesheet" href="/games/chess/vendor/cm-chessboard/assets/extensions/markers/markers.css">
+<link rel="stylesheet" href="/games/chess/chess.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="#/">Chess coach</a>
+  <nav>
+    <a href="#/">Games</a>
+    <a href="#/trends">Trends</a>
+    <button type="button" id="open-settings" class="linklike">Settings</button>
+  </nav>
+</header>
+<main id="view"><p class="muted">Loading…</p></main>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <form id="key-form" autocomplete="on">
+    <label for="anthropic-key">Claude API key</label>
+    <input type="text" name="username" autocomplete="username" value="anthropic" class="visually-hidden" tabindex="-1" aria-hidden="true">
+    <input type="password" id="anthropic-key" name="anthropic-api-key" autocomplete="current-password" spellcheck="false" placeholder="sk-ant-…">
+    <div class="row">
+      <button type="submit" class="btn">Save key</button>
+      <button type="button" class="btn plain" id="forget-key">Forget key</button>
+      <span id="key-status" class="muted" role="status"></span>
+    </div>
+    <p class="hint">The key stays in this browser and is sent only to Anthropic. Get one at <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com</a>, ideally with a spend limit. Without a key you still get the full Stockfish review.</p>
+  </form>
+  <div class="fields">
+    <label>Engine version <select id="set-engine">
+      <option value="auto">Automatic</option>
+      <option value="full">Full (99 MB)</option>
+      <option value="lite">Small (2 MB)</option>
+    </select></label>
+    <label class="wide">Your goal <input id="set-goal" type="text" maxlength="200" placeholder="e.g. reach 1000 rapid"></label>
+  </div>
+  <form method="dialog"><button class="btn">Done</button></form>
+</dialog>
+
+<footer>
+  <p id="account"></p>
+  <p>Engine: <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noopener">Stockfish.js 19.0.2</a>, unmodified, under the <a href="/games/chess/engine/Copying.txt">GPL-3.0</a>.
+  Opening names: <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noopener">Lichess</a> (CC0).
+  Opening ideas: <a href="https://en.wikibooks.org/wiki/Chess_Opening_Theory" target="_blank" rel="noopener">Wikibooks</a>, shortened (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>).
+  Not affiliated with chess.com.</p>
+</footer>
+<script type="module" src="/games/chess/js/main.js"></script>
+</body>
+</html>

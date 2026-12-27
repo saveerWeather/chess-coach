@@ -1,0 +1,18 @@
+{
+  "name": "chess-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Review your chess games with Stockfish and Claude, on your own computer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node tests/chess.mjs"
+  },
+  "dependencies": {
+    "stockfish": "19.0.2"
+  }
+}
